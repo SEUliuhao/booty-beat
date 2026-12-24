@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>屁屁弹琴 · Booty Beat</title>
 <meta name="description" content="跟像素柯基一起打拍子！四首关卡音乐，点按、连击、长按，还有隐藏的霓虹夜场。">
-<meta name="game-build" content="3c938406ea1ce9">
+<meta name="game-build" content="04f823fe199967">
 <meta name="theme-color" content="#1b1142">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABT0lEQVR4nK2WTWoCQRCFa4a5QE6gO1cKMzsl4CoEol7BdU4UvEEOoAlIVoGgOwfcudMTeASlZHqorq7+Sfe8jWO11Fevq3psAEFl/+UGHSuLBdXnnywZRGHT7Rv8vn57YaWjOPxd4asEIQjjMSofBD+9IJdKApjvZ9raZvylfc99lUgOuEMbhOawgmK1ESCooMmRejBthgTd8G0KAnV5hmoCy1yQw/sCYPQEcLy2sWq1bp8/R0MYTPpacrpOYVbQ4WPprPa0qttnF8wAKUgLeO6Z2f8uBmjAIDZYLvZFgigdr5obmx7b3gjzF7ZF7uAh0iuXG5pPOdPPETbe5SZBuRFRLhLdcMlvBg4hOu3OEKPCWjVuoxSPVGaMNx8IdmD/o6oZBBxv8cAasEQI8B6pIH+NpELEYUiFVQIk6M7gO4ggSLq4BN9kQu4FnSvmP+sOrCCoqn+mdPEAAAAASUVORK5CYII=">
@@ -399,6 +399,22 @@ button:focus:not(:focus-visible){outline:none}
  #mainBtn.playpad.holding:before{display:none}
 }
 
+.scene{container-type:inline-size}
+#cue.intro{font-size:clamp(12px,7cqw,21px);padding:5px 9px}
+#cue.squeeze{animation:pressCue .18s ease-out}
+@keyframes pressCue{0%{transform:translate(-50%,-50%) scale(.89)}58%{transform:translate(-50%,-50%) scale(1.08)}}
+#streak{font-size:clamp(18px,9cqw,38px);bottom:5%;background:#392352;color:#fff466;border:2px solid var(--ink);padding:1px .65em .12em;box-shadow:inset 0 0 0 2px #ffbc43,0 3px var(--ink);border-radius:8px;-webkit-text-stroke:0;text-shadow:0 2px #af453a}
+#streak:before,#streak:after{content:'✦';color:#79ffdc;font-size:.68em;margin:0 .25em}
+#streak.hot{background:#822359;box-shadow:inset 0 0 0 2px #ffeb6d,0 3px var(--ink)}
+#streak.full{background:#4c2266;color:#fff4bd;box-shadow:inset 0 0 0 2px #75ffe6,0 3px var(--ink)}
+#stars b{display:inline-block;animation:starWin .34s cubic-bezier(.3,1.5,.6,1) backwards}
+#stars b:nth-child(2){animation-delay:.15s}
+#stars b:nth-child(3){animation-delay:.3s}
+@keyframes starWin{from{transform:translateY(12px) rotate(-35deg) scale(.15);opacity:0}to{transform:none;opacity:1}}
+@media(orientation:landscape) and (max-height:550px){#cue.intro{font-size:12px}#streak{font-size:17px}#multiplier{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#cue.squeeze,#stars b{animation:none}}
+@media(orientation:portrait) and (max-height:620px){#cue.intro{top:23%;padding:3px 7px}}
+@media(min-width:731px) and (min-height:551px){#cue{top:18%}}
 </style></head>
 <body class="atHome">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -889,7 +905,7 @@ function showResults(){
  const previous=record(current).score||0,best=saveScore(stars),more=pass&&current<3;
  const title=pass?(maximum===total?'全连通关！':more?'过关啦！':isEX()?'夜场通关！':'下班啦！'):'再练一局？';
  const message=pass?(isEX()?'EX · ':'第 '+(current+1)+' 关 · ')+stageName():'再命中 '+(Math.ceil(total*levels[current].pass)-ok)+' 次就过关了';
- const info='<h2>'+title+'</h2><div id="stars"><span>'+'★'.repeat(stars)+'</span>'+'★'.repeat(3-stars)+'</div>'+
+ const info='<h2>'+title+'</h2><div id="stars"><span>'+'<b>★</b>'.repeat(stars)+'</span>'+'★'.repeat(3-stars)+'</div>'+
  resultPanel(message,best.score,previous);
  const next=more?'<button class="primary" id="next">下一关</button>':'';
  show(info+'<div class="row results"><button id="back">选关</button><button id="again" class="'+(more?'':'primary')+'">再来一次</button>'+next+'</div>',{
@@ -960,7 +976,7 @@ try{setSfx(localStorage.getItem('bootybeat.fx')!=='false')}catch{setSfx(true)}
 $('sfx').onclick=()=>{setSfx(!useFx);if(useFx){prepareFx();if(fxBuffer)sound('tap');else fxLoading?.then(()=>sound('tap'))}};
 function multiplier(n){return n>=20?2:n>=10?1.5:n>=5?1.25:1}
 function winEffect(t,wasHold,g){
- const milestone=combo===5||combo%10===0;
+ const milestone=combo===5||combo%10===0||combo===notes.length;
  rewardAt=t;rewardType=wasHold?'hold':milestone?'combo':'tap';
  if(milestone)streakAt=t;
  sound(milestone?'burst':wasHold?'star':'tap');
@@ -970,7 +986,7 @@ function winEffect(t,wasHold,g){
  judgeText((wasHold?'夹住成功':g===2?'完美':t<notes[cursor-1].t?'稍早':'稍晚')+' +'+pts,t);
  if(wasHold||milestone)showUntil=t+.55;
  $('grade').classList.toggle('special',wasHold||milestone);
- $('amount').parentNode.animate?.([{scale:1.13},{scale:1}],{duration:200})
+ if(!lessMotion.matches)$('amount').parentNode.animate?.([{scale:1.13},{scale:1}],{duration:200})
 }
 function comboUI(t){
  const live=manual&&state==='playing',meter=$('multiplier'),badge=$('streak');
@@ -978,7 +994,11 @@ function comboUI(t){
  meter.hidden=!live||combo<5;
  if(!live)return;
  if(!meter.hidden)put('multiplier','×'+multiplier(combo));
- if(!badge.hidden)put('streak',Math.floor(combo/5)*5+' 连击！');
+ if(!badge.hidden){
+  badge.classList.toggle('hot',combo>=20);
+  badge.classList.toggle('full',combo===notes.length);
+  put('streak',combo===notes.length?'全连！':Math.floor(combo/5)*5+' 连击！')
+ }
  $('playstatus').classList.toggle('boost',combo>=5);
  $('playstatus').classList.toggle('maxboost',combo>=20)
 }
@@ -1038,7 +1058,96 @@ function front(loc,dip,s,t,pose){
   for(let i=0;i<14;i++)rect(i%2?87+i*3%16:214+i*5%22,(s*(70+i*10)+37*i)%218,1,4+i%6,'#a4d9ff')
  }
 }
+const lessMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const heartSprite=['011101110','123212221','123222221','122222221','012222210','001222100','000121000','000010000'];
+function flyingHeart(x,y,size){
+ const palette=[null,ink,'#ff588b','#fff9c9'];
+ for(let j=0;j<8;j++)for(let i=0;i<9;i++){
+  const col=palette[heartSprite[j][i]];
+  if(col)rect(x+(i-4)*size,y+(j-4)*size,size,size,col)
+ }
+}
+function comboLight(t,loc,extra){
+ if(!manual||combo<5||state!=='playing'||lessMotion.matches)return;
+ const colors=['#77ffdd','#ffe657','#ff91bf'],tier=combo>=20?2:combo>=10?1:0;
+ const tint=colors[tier],pulse=setPulse(t),beatAge=t-streakAt;
+ const spread=extra?78:Math.min(154,Math.round(110*art.clientWidth/art.clientHeight)-5);
+ a.save();
+ if(beatAge>=0&&beatAge<.73){
+  a.globalAlpha=.38*(1-beatAge/.73);
+  a.fillStyle=tint;
+  for(let i=0;i<16;i++){
+   const angle=Math.PI*i/8+beatAge*.48;
+   a.beginPath();a.moveTo(160,145);
+   for(const d of [-.077,.077])a.lineTo(160+Math.cos(angle+d)*390,145+Math.sin(angle+d)*390);
+   a.closePath();a.fill()
+  }
+ }
+ for(const dir of [-1,1]){
+  const edge=160+dir*spread;
+  for(let i=0;i<4;i++){
+   const n=2+Math.round((1+tier*2+pulse*4)*(1+Math.sin(t*10+i*1.7+loc))*.5);
+   a.globalAlpha=.85-i*.1;
+   for(let j=0;j<n;j++)rect(edge-dir*i*5-2,201-j*5,4,3,j===n-1?'#ffffe5':tint)
+  }
+  if(tier===2){
+   a.globalAlpha=.83;
+   for(let i=0;i<6;i++){
+    const y=205-(t*97+i*33)%194;
+    const x=edge-dir*(i*11%22);
+    rect(x,y,2,5+(i%3)*4,i%2?'#fffab5':tint)
+   }
+  }
+ }
+ a.restore()
+}
+function charge(t){
+ if(!held||lessMotion.matches)return;
+ const n=notes[manual?cursor:cursor-1];if(!n?.d)return;
+ const fraction=Math.min(1,Math.max(0,1-(held.end-t)/n.d));
+ const ready=held.end-t<=(manual?.14:0);
+ for(const dir of [-1,1]){
+  for(let i=0;i<14;i++){
+   const angle=-1.15+i*.175,x=160+dir*65*Math.cos(angle),y=150-44*Math.sin(angle);
+   const on=i<Math.round(fraction*14);
+   rect(x-3,y-3,7,7,ink);
+   rect(x-1,y-1,3,3,on?(ready?'#72ffda':'#ffcf42'):'#a18cae');
+   if(on)rect(x-1,y-1,2,2,'#fffbd7')
+  }
+  const pos=-1.15+fraction*2.275;
+  dotStar(160+dir*65*Math.cos(pos),150-44*Math.sin(pos),'#fff485',2)
+ }
+}
+function heartBurst(t){
+ const age=t-rewardAt;
+ if(!manual||!combo||age<0||age>.76||lessMotion.matches||rewardType!=='hold')return;
+ const u=age/.76;
+ a.save();a.globalAlpha=Math.min(1,4*(1-u));
+ for(const d of [-1,1]){
+  const x=160+d*(38+Math.sin(Math.PI*u*.9)*30),y=155-120*u+40*u*u;
+  flyingHeart(x,y,u<.14?2:3);
+  flyingHeart(x-d*14,y+22,1);
+  dotStar(x+d*8,y-19,'#ffe56a',u<.6?2:1)
+ }
+ a.restore()
+}
+function hitSparks(t,W,Y){
+ if(!manual||!combo||lessMotion.matches)return;
+ const u=(t-rewardAt)/.34;
+ if(u<0||u>=1)return;
+ const tint=rewardType==='hold'?'#ffe057':action===1?'#ff92be':'#7fffe1';
+ c.save();c.globalAlpha=1-u*u;
+ for(const d of [-1,1])for(let i=0;i<5;i++){
+  const x=W*(.5+d*(.26+.16*Math.sin(i*1.3+u*2)));
+  const y=Y-(16+i*8)*Math.sin(u*2.4)-4;
+  const k=Math.min(5,W*.034)*(1-u*.65);
+  c.fillStyle=i%2?'#fff7d7':tint;
+  c.fillRect(x-k*1.5,y-k*.5,k*3,k);c.fillRect(x-k*.5,y-k*1.5,k,k*3)
+ }
+ c.restore()
+}
 function particles(t){
+ if(lessMotion.matches||(!combo&&!held))return;
  if(!manual)return;
  const dt=t-rewardAt,special=rewardType==='hold'||rewardType==='combo',big=t-streakAt<.68&&combo>0;
  if(held){
@@ -1080,7 +1189,7 @@ function particles(t){
 function tip(v){clearTimeout(toastTimeout);$('toast').hidden=false;$('toast').textContent=v;toastTimeout=setTimeout(()=>$('toast').hidden=true,3000)}
 function show(html,actions={}){$('inside').innerHTML=html;for(let id in actions)$(id).onclick=actions[id];if(!$modal.open)$modal.showModal()}
 function closeModal(){$modal.close()}
-$('help').onclick=()=>{if(state==='playing')pause();show('<h2>怎么玩？</h2><p>坐稳，等右边色块的<strong>下边缘碰到黄线</strong>。蓝色夹一下就松，粉色跟着快夹，黄色保持到条尾过线再放松。</p><p><strong>跟练</strong>　跟着柯基做动作，不用按键。爱心旁显示已提示的次数，游戏不会检测身体动作。</p><p><strong>挑战</strong>　点画面、点黄色按钮或按空格打拍。蓝色点一下，粉色每块各点一下，黄色按住到条尾。达标得一星，命中 90% 得两星，全连得三星。连击 5、10、20 次分别获得 1.25、1.5、2 倍分数，断连后恢复原倍率。按钮两侧的箭头合拢时点按。按 P 或点暂停可休息或重开。</p><p><strong>配乐</strong>　四关自动换曲，点歌名旁的音符切换背景音乐。右上角喇叭控制音效。使用蓝牙耳机时，可以暂停后微调判定时间。跟练默认使用第二关配乐。普通导入最多取前 60 秒。</p><p><strong>隐藏关</strong>　导入文件名含 NO BATIDÃO 或 NO BATIDAO 的原曲，自动分析整首并开始挑战。文件改过名可点「网易云 → 导入原曲并开玩」。刷新页面后需重新选择文件。</p><div class="row"><button id="got" class="primary">明白了</button></div>',{got:closeModal})};
+$('help').onclick=()=>{if(state==='playing')pause();show('<h2>怎么玩？</h2><p>看柯基头顶的提示，跟着夹紧、放松。等右边色块的<strong>下边缘碰到黄线</strong>。蓝色夹一下就松，粉色跟着快夹，黄色保持到条尾过线再放松。</p><p><strong>跟练</strong>　跟着柯基做动作，不用按键。爱心旁显示已提示的次数，游戏不会检测身体动作。</p><p><strong>挑战</strong>　点画面、点黄色按钮或按空格打拍。蓝色点一下，粉色每块各点一下，黄色按住到条尾。达标得一星，命中 90% 得两星，全连得三星。连击 5、10、20 次分别获得 1.25、1.5、2 倍分数，断连后恢复原倍率。按钮两侧的箭头合拢时点按。按 P 或点暂停可休息或重开。</p><p><strong>配乐</strong>　四关自动换曲，点歌名旁的音符切换背景音乐。右上角喇叭控制音效。使用蓝牙耳机时，可以暂停后微调判定时间。跟练默认使用第二关配乐。普通导入最多取前 60 秒。</p><p><strong>隐藏关</strong>　导入文件名含 NO BATIDÃO 或 NO BATIDAO 的原曲，自动分析整首并开始挑战。文件改过名可点「网易云 → 导入原曲并开玩」。刷新页面后需重新选择文件。</p><div class="row"><button id="got" class="primary">明白了</button></div>',{got:closeModal})};
 $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tip('此浏览器不支持全屏')}};
 function refresh(){
  const idle=state==='idle',auto=!manual;
@@ -1306,6 +1415,7 @@ function scene(s,power,t){
  }
  if((s%4.2)<.16){rect(20,110,23,8,'#334065');rect(20,115,5,2,'#70efd3');rect(38,115,5,2,'#70efd3')}
  }else if(loc===EX)booth(t,s,dip);else front(loc,dip,s,t,pose);
+ comboLight(t,loc,extra);
  const y=32+bounce+Math.round(dip*.45);
  a.drawImage(pup,(pose+2)*150,0,150,156,86,y,148,154-bounce+Math.round(dip*.55));
  a.save();a.translate(160,136-Math.round(squeeze*9));
@@ -1342,8 +1452,8 @@ function scene(s,power,t){
   let x=[77,223,94,237][i],y=[111,52,48,119][i],k=Math.round(3+Math.sin(s*4+i*3)*1.4);
   rect(x-k,y-1,2*k+1,3,ink);rect(x-1,y-k-1,3,2*k+3,ink);rect(x-k+1,y,2*k-1,1,'#fff589');rect(x,y-k,1,2*k+1,'#fff589')
  }
- particles(t);
- if(!manual&&t-effect>=0&&t-effect<.35){
+ particles(t);charge(t);heartBurst(t);
+ if(!lessMotion.matches&&!manual&&t-effect>=0&&t-effect<.35){
   const u=(t-effect)/.35;
   for(let j=0;j<12;j++){let x=160+(j%2?-1:1)*(48+u*(25+j*2)),y=175-u*(90-(j%6)*14)+u*u*44;rect(x,y,4,4,ink);rect(x+1,y+1,2,2,colors[j%3])}
  }
@@ -1397,6 +1507,7 @@ function lane(t,s,power){
    c.beginPath();c.ellipse(mid,Y,W*(.12+life*.34),H*(.02+life*.12),0,0,Math.PI*2);c.stroke();c.restore()
   }
  }
+ hitSparks(t,W,Y);
  const flash=state==='playing'?setPulse(t):0;
  c.shadowColor='#ffb032';c.shadowBlur=9+power*12+flash*14;box(W*.10,Y-3-2*flash,W*.8,6+4*flash,2,flash>.4?'#fff9be':'#ffdd61');c.shadowBlur=0;
  for(let dir of [-1,1]){
@@ -1406,6 +1517,33 @@ function lane(t,s,power){
  c.fillText(state==='idle'?(manual?'到线点击':'判 定 线'):manual?(held?(t>=held.end-.14?'松 手':'按 住'):!cursor?'到线点击':combo+' COMBO'):held?'夹 住':power>0?words[action]:'放 松',mid,Y+H*.078)
 }
 function put(id,v){if($(id).textContent!==v)$(id).textContent=v}
+function bodyCue(t,real,power){
+ const bubble=$('cue'),next=notes[cursor];
+ let text='放松～',kind=-1;
+ if(state==='idle')text='屏幕前的你，一起夹紧！';
+ else if(state==='playing'){
+  const left=next?next.t-t:Infinity;
+  if(held){
+   if(t<held.end-(manual?.14:0)){kind=2;text='夹住！'}
+  }else if(next&&left<=.085&&left>=-.19){
+   kind=next.type;text=words[kind]+'！'
+  }else if(manual&&notes[cursor-1]?.d&&!droppedEarly&&judgments[cursor-1]===0&&t<notes[cursor-1].t+notes[cursor-1].d){
+   kind=2;text='夹住！'
+  }else if(power>0&&action>=0&&action!==2&&t-last<(action===1?.16:.24)){
+   kind=action;text=words[action]+'！'
+  }else if(cursor===0&&next){
+   if(isEX()&&real<.85&&left>.6)text='隐藏关解锁！';
+   else if(real<.95&&left>.75)text='屏幕前的你，一起夹紧！';
+   else text='准备  '+Math.min(3,Math.ceil(left/beat()))
+  }else if(!next)text='放松一下～'
+ }
+ if(bubble.textContent!==text){
+  put('cue',text);
+  bubble.classList.toggle('intro',text.startsWith('屏幕'));
+  bubble.classList.toggle('squeeze',kind>=0);
+  bubble.style.background=kind<0?'#fff9e8':colors[kind]
+ }
+}
 function paint(){
  if(game.hidden){paintActive=false;return}
  let real=Math.max(0,time()),t=real-delay/1000,idle=state==='idle',s=idle?performance.now()/1000:real;
@@ -1419,21 +1557,8 @@ function paint(){
   }
   if(real>=song.duration)finish()
  }
- let elapsed=t-last,power=held?1:action===2?0:Math.max(0,Math.min(1,(.31-elapsed)*9)),n=notes[cursor];
- let cue=idle?(manual?'到线点我！':'准备好了吗？'):held?'夹住！':power>0&&action!==2?words[action]+'！':cursor===0&&n&&t<n.t-.20?'准备  '+Math.min(4,Math.ceil((n.t-t)/beat())):n&&n.t-t>2.1?'休息一下':'放松';
-
- if(manual&&state==='playing'){
-  if(held)cue=t>=held.end-.14?'松手！':'按住！';
-  else if(n&&n.t-t<=.085&&n.t-t>=-.19)cue=n.d?'长按！':'点！';
-  else if(cue==='放松')cue=n?'等下一拍':'完成！'
- }
- updatePlay(t);comboUI(t);
- if(manual&&state==='playing'&&cursor===0&&n&&!held&&n.t-t>.085){
-  const count=Math.ceil((n.t-t)/beat());
-  cue=count>3?'到黄线就点！':'准备  '+count
- }
- if(isEX()&&state==='playing'&&real<.95&&n&&n.t-t>.6)cue='隐藏关解锁！';
- put('cue',cue);$('cue').style.background=held?colors[2]:power>0?colors[action]:'#fff9e8';
+ let elapsed=t-last,power=held?1:action===2?0:Math.max(0,Math.min(1,(.31-elapsed)*9));
+ updatePlay(t);comboUI(t);bodyCue(t,real,power);
  put('grade',!idle&&t<showUntil?(feedback==='MISS'&&droppedEarly?'松早啦':feedback):'');
  put('amount',manual?String(score).padStart(4,'0'):pad(cursor));put('clock',fmt(Math.max(0,Math.ceil(song.duration-real))));
  $('fill').style.width=Math.min(100,100*real/song.duration)+'%';
