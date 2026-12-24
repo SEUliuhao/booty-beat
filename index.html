@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>屁屁弹琴 · Booty Beat</title>
 <meta name="description" content="跟像素柯基一起打拍子！四首关卡音乐，点按、连击、长按，还有隐藏的霓虹夜场。">
-<meta name="game-build" content="04f823fe199967">
+<meta name="game-build" content="2ee854d471d65d">
 <meta name="theme-color" content="#1b1142">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABT0lEQVR4nK2WTWoCQRCFa4a5QE6gO1cKMzsl4CoEol7BdU4UvEEOoAlIVoGgOwfcudMTeASlZHqorq7+Sfe8jWO11Fevq3psAEFl/+UGHSuLBdXnnywZRGHT7Rv8vn57YaWjOPxd4asEIQjjMSofBD+9IJdKApjvZ9raZvylfc99lUgOuEMbhOawgmK1ESCooMmRejBthgTd8G0KAnV5hmoCy1yQw/sCYPQEcLy2sWq1bp8/R0MYTPpacrpOYVbQ4WPprPa0qttnF8wAKUgLeO6Z2f8uBmjAIDZYLvZFgigdr5obmx7b3gjzF7ZF7uAh0iuXG5pPOdPPETbe5SZBuRFRLhLdcMlvBg4hOu3OEKPCWjVuoxSPVGaMNx8IdmD/o6oZBBxv8cAasEQI8B6pIH+NpELEYUiFVQIk6M7gO4ggSLq4BN9kQu4FnSvmP+sOrCCoqn+mdPEAAAAASUVORK5CYII=">
@@ -415,6 +415,20 @@ button:focus:not(:focus-visible){outline:none}
 @media(prefers-reduced-motion:reduce){#cue.squeeze,#stars b{animation:none}}
 @media(orientation:portrait) and (max-height:620px){#cue.intro{top:23%;padding:3px 7px}}
 @media(min-width:731px) and (min-height:551px){#cue{top:18%}}
+@media(orientation:landscape) and (max-width:600px) and (max-height:550px){
+ main .stage,main:has(#adjust:not([hidden])) .stage{height:auto;aspect-ratio:446/220}
+ .bar{flex-wrap:nowrap;gap:5px;padding:4px 7px 9px}
+ .bar .song{flex:1;min-width:0}
+ .bar #mainBtn{width:auto;min-width:92px;font-size:13px;gap:4px;padding:4px 6px}
+ .bar #pause,.sources button{padding:3px 5px;min-height:30px;font-size:12px}
+ .bar #name{font-size:13px}.bar #meta{font-size:10px}
+ #levelbar .won b:after{display:none}
+ .bar .sources{gap:4px}
+ .scene{width:71.75%}.lane{width:28.25%}
+ #cue,#cue.intro{top:27%;padding:2px 6px;font-size:11px}
+ #grade,#grade.special{font-size:13px;top:41%;-webkit-text-stroke:4px var(--ink)}
+ .hud>div{padding:4px 6px}
+}
 </style></head>
 <body class="atHome">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1189,7 +1203,7 @@ function particles(t){
 function tip(v){clearTimeout(toastTimeout);$('toast').hidden=false;$('toast').textContent=v;toastTimeout=setTimeout(()=>$('toast').hidden=true,3000)}
 function show(html,actions={}){$('inside').innerHTML=html;for(let id in actions)$(id).onclick=actions[id];if(!$modal.open)$modal.showModal()}
 function closeModal(){$modal.close()}
-$('help').onclick=()=>{if(state==='playing')pause();show('<h2>怎么玩？</h2><p>看柯基头顶的提示，跟着夹紧、放松。等右边色块的<strong>下边缘碰到黄线</strong>。蓝色夹一下就松，粉色跟着快夹，黄色保持到条尾过线再放松。</p><p><strong>跟练</strong>　跟着柯基做动作，不用按键。爱心旁显示已提示的次数，游戏不会检测身体动作。</p><p><strong>挑战</strong>　点画面、点黄色按钮或按空格打拍。蓝色点一下，粉色每块各点一下，黄色按住到条尾。达标得一星，命中 90% 得两星，全连得三星。连击 5、10、20 次分别获得 1.25、1.5、2 倍分数，断连后恢复原倍率。按钮两侧的箭头合拢时点按。按 P 或点暂停可休息或重开。</p><p><strong>配乐</strong>　四关自动换曲，点歌名旁的音符切换背景音乐。右上角喇叭控制音效。使用蓝牙耳机时，可以暂停后微调判定时间。跟练默认使用第二关配乐。普通导入最多取前 60 秒。</p><p><strong>隐藏关</strong>　导入文件名含 NO BATIDÃO 或 NO BATIDAO 的原曲，自动分析整首并开始挑战。文件改过名可点「网易云 → 导入原曲并开玩」。刷新页面后需重新选择文件。</p><div class="row"><button id="got" class="primary">明白了</button></div>',{got:closeModal})};
+$('help').onclick=()=>{if(state==='playing')pause();show('<h2>怎么玩？</h2><p>看柯基头顶的提示，跟着夹紧、放松。等右边色块的<strong>下边缘碰到按键顶端的黄线</strong>。蓝色夹一下就松，粉色跟着快夹，黄色保持到条尾过线再放松。</p><p><strong>跟练</strong>　跟着柯基做动作，不用按键。爱心旁显示已提示的次数，游戏不会检测身体动作。</p><p><strong>挑战</strong>　点画面、点黄色按钮或按空格打拍。蓝色点一下，粉色每块各点一下，黄色按住到条尾。达标得一星，命中 90% 得两星，全连得三星。连击 5、10、20 次分别获得 1.25、1.5、2 倍分数，断连后恢复原倍率。按钮两侧的箭头合拢时点按。按 P 或点暂停可休息或重开。</p><p><strong>配乐</strong>　四关自动换曲，点歌名旁的音符切换背景音乐。右上角喇叭控制音效。使用蓝牙耳机时，可以暂停后微调判定时间。跟练默认使用第二关配乐。普通导入最多取前 60 秒。</p><p><strong>隐藏关</strong>　导入文件名含 NO BATIDÃO 或 NO BATIDAO 的原曲，自动分析整首并开始挑战。文件改过名可点「网易云 → 导入原曲并开玩」。刷新页面后需重新选择文件。</p><div class="row"><button id="got" class="primary">明白了</button></div>',{got:closeModal})};
 $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tip('此浏览器不支持全屏')}};
 function refresh(){
  const idle=state==='idle',auto=!manual;
@@ -1459,29 +1473,100 @@ function scene(s,power,t){
  }
 }
 function box(x,y,w,h,r,col){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()}
+// Arcade keys share a fixed lower edge with the existing judgement clock.
+function bevel(x,y,w,h,b,fill){
+ const k=Math.min(b,w/2,h/2);
+ c.beginPath();c.moveTo(x+k,y);c.lineTo(x+w-k,y);c.lineTo(x+w,y+k);c.lineTo(x+w,y+h-k);
+ c.lineTo(x+w-k,y+h);c.lineTo(x+k,y+h);c.lineTo(x,y+h-k);c.lineTo(x,y+k);c.closePath();
+ c.fillStyle=fill;c.fill()
+}
+function chevron(x,y,w,h,color){
+ c.fillStyle=color;c.beginPath();c.moveTo(x-w,y-h);c.lineTo(x,y);c.lineTo(x+w,y-h);
+ c.lineTo(x+w,y);c.lineTo(x,y+h);c.lineTo(x-w,y);c.closePath();c.fill()
+}
+function glyph(x,y,k,type,border){
+ c.save();c.translate(x,y);c.scale(k,k);
+ if(type===0){
+  c.fillStyle=border;
+  for(const [dx,dy] of [[-7,-2],[-3,-6],[3,-6],[7,-2]]){
+   c.beginPath();c.ellipse(dx,dy,2.3,3,dx*.055,0,Math.PI*2);c.fill()
+  }
+  c.beginPath();c.moveTo(-6,3);c.quadraticCurveTo(0,-5,6,3);c.bezierCurveTo(10,10,3,8,0,7);c.bezierCurveTo(-4,8,-10,10,-6,3);c.fill()
+ }else if(type===1){
+  for(const y of [-4,4]){
+   chevron(0,y+1,10,6,border);chevron(0,y,8,4,y<0?'#fffbd9':'#ffed4e')
+  }
+ }else{
+  for(let d of [-1,1]){
+   bevel(d*4-3,-8,6,16,2,border);box(d*4-1.5,-6.5,3,12,1,'#fff7bd')
+  }
+ }
+ c.restore()
+}
+const gems=[
+ ['#abfffc','#4ce9ff','#119ac5','#193c68'],
+ ['#ff91c3','#ff508e','#ba2468','#641746'],
+ ['#fff499','#ffda39','#dd741b','#73361d']
+];
 function lane(t,s,power){
  let W=track.clientWidth,H=track.clientHeight,dpr=Math.min(3,devicePixelRatio||1);
  if(!W||!H)return;
  if(track.width!==Math.round(W*dpr)||track.height!==Math.round(H*dpr)){track.width=Math.round(W*dpr);track.height=Math.round(H*dpr)}
  c.setTransform(dpr,0,0,dpr,0,0);
- const mid=W/2,Y=H*.84,v=H/1.72,wide=Math.min(W*.62,H*.36),ht=Math.min(48,Math.max(28,H*.092)),f=Math.min(ht*.53,W*.145),cen=mid-wide/2;
- c.fillStyle='#30234e';c.fillRect(0,0,W,H);c.fillStyle='#413364';c.fillRect(W*.115,0,W*.77,H);
- for(let x of [.105,.895]){c.fillStyle='#8366af';c.fillRect(W*x-1.5,0,3,H)}
- for(let j=0;j<25;j++){
-  let x=((j*37+17)%101)/100*W,y=((j*67+32)%97)/96*H;
-  c.fillStyle='#6e579b';c.fillRect(x-1,y-1,3,3);if(j%4===0){c.fillRect(x-3,y,7,1);c.fillRect(x,y-3,1,7)}
+ const mid=W/2,Y=H*.84,v=H/1.72,wide=Math.min(W*.72,H*.43),ht=Math.min(53,H*.111,Math.max(31,H*.095)),cen=mid-wide/2;
+ const pulse=state==='playing'?setPulse(t):0;
+ c.fillStyle='#201936';c.fillRect(0,0,W,H);
+ const runway=c.createLinearGradient(0,0,0,Y);
+ runway.addColorStop(0,'#2c2056');runway.addColorStop(.58,'#443069');runway.addColorStop(1,'#533576');
+ c.fillStyle=runway;c.fillRect(W*.082,0,W*.836,Y);
+ for(const dir of [-1,1]){
+  const x=mid+dir*W*.405;
+  box(x-1,0,2,Y,1,'#875abe');
+  for(let j=0;j<9;j++){
+   const z=j*Y/9;
+   box(x+dir*.046*W-2,z+4,4,Y/9-8,2,j===8&&pulse>.35?'#fff18d':'#573f84')
+  }
  }
  const grid=beat()*v;
  for(let y=Y+((t-song.phase)%beat())*v;y>=-1;y-=grid){
-  c.fillStyle='#5a477f';for(let x=mid-W*.34;x<mid+W*.34;x+=12)c.fillRect(x,y,6,2)
+  c.fillStyle='#79619c';for(let x=mid-W*.365;x<mid+W*.365;x+=12)c.fillRect(x,y,5,1.5);
+  chevron(mid,y-8,5,2.5,'#705593')
  }
- c.fillStyle=power>.1?'#ffc65a5c':'#2d204a';c.fillRect(0,Y,W,H-Y);
  function note(y,type,len){
-  let x=cen,h=ht+len,top=y-h,col=colors[type];
-  if(y<0||top>Y)return;
-  box(x-3,top-3,wide+6,h+6,10,'#211934');box(x,top,wide,h,8,['#33a7c5','#d45183','#e78f30'][type]);box(x,top,wide,h-5,7,col);box(x+5,top+3,wide-10,3,2,'#ffffff9c');
-  if(len){for(let u=y-ht-5;u>top+10;u-=14){c.fillStyle='#eea63a';c.fillRect(mid-4,u,8,5)}}
-  c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.font='900 '+f+'px "PingFang SC",sans-serif';if(top<Y-ht*.75)c.fillText(words[type],mid,Math.min(y-ht*.5,Y-ht*.5))
+  const h=ht,top=y-h-len,base=Math.min(y,Y),x=cen;
+  if(y<0||top>=Y)return;
+  const [light,face,side,edge]=gems[type];
+  const thick=Math.max(3,h*.115),cut=Math.min(h*.22,wide*.14);
+  if(len){
+   const rail=wide*.70,left=mid-rail/2,charged=!!held&&y>=Y-ht*.24;
+   const height=base-top;
+   if(height>3){
+    bevel(left-2,top-1,rail+4,height+2,cut,'#24152f');
+    bevel(left,top,rail,height,cut,charged?'#fff7a9':'#ffae32');
+    if(height>9)bevel(left+4,top+3,rail-8,height-6,cut*.7,charged?'#eb8e28':'#a85336');
+    for(let sy=top+18;sy<base-h-2;sy+=Math.max(19,h*.58)){
+     chevron(mid,sy,rail*.29,Math.min(7,rail*.13),charged?'#ffffce':'#ffcc54')
+    }
+    box(mid-rail*.24,top+3,rail*.48,3,1.5,'#fff8be')
+   }
+  }
+  if(top>base-h*.82)return;
+  const y0=base-h;
+  bevel(x-2,y0-2,wide+4,h+3,cut+1,'#1b1230');
+  bevel(x,y0,wide,h,cut,side);
+  bevel(x+1,y0+1,wide-2,h-thick,cut-1,face);
+  bevel(x+2,y0+1,wide-4,(h-thick)*.46,cut-2,light);
+  bevel(x+cut,y0+1,wide-cut*2,Math.max(2,h*.07),1,'#fffde3');
+  const k=Math.min(h/28,wide/67),cy=y0+(h-thick)*.52;
+  glyph(mid-wide*.265,cy,k,type,edge);
+  const size=Math.min(h*.49,wide*.247);
+  c.textAlign='center';c.textBaseline='middle';c.font='1000 '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
+  const tx=mid+wide*.14;
+  if(type===1){
+   c.lineJoin='round';c.lineWidth=Math.max(2,size*.17);c.strokeStyle=edge;c.strokeText(words[type],tx,cy+1)
+  }
+  c.fillStyle=type===1?'#fffdf0':edge;c.fillText(words[type],tx,cy+1);
+  for(let i=0;i<3;i++)box(mid+(i-1)*wide*.092-wide*.028,base-thick*.58,wide*.056,Math.max(1,thick*.38),1,light)
  }
  if(state==='idle'){
   if(!manual||current===1){note(Y-H*.10,0,0);note(Y-H*.30,1,0);note(Y-H*.44,1,0);note(Y-H*.62,2,H*.085)}
@@ -1497,24 +1582,39 @@ function lane(t,s,power){
   }
   c.restore()
  }
+ // The key moves below the line. Its top contact never moves.
+ const age=manual?t-rewardAt:t-last,hit=age>=0&&age<.19&&(!manual||combo>0);
+ const active=!!held||hit,down=pressed||active;
+ const depth=H-Y,travel=lessMotion.matches?0:down?Math.min(5,depth*.085):0;
+ const kind=active&&action>=0?action:2,skin=gems[kind];
+ const width=W*.84,left=mid-width/2,top=Y+3+travel,h=depth*.77-3-travel;
+ const cut=Math.min(width*.12,h*.23),bezel=down?2:Math.max(4,depth*.114);
+ c.fillStyle='#241735';c.fillRect(0,Y+1,W,depth);
+ bevel(left-3,Y,width+6,h+7+travel,cut+1,'#150e2b');
+ bevel(left,top,width,h,cut,skin[2]);
+ bevel(left+1,top,width-2,h-bezel,cut-1,skin[1]);
+ bevel(left+3,top+1,width-6,Math.max(4,(h-bezel)*.43),cut*.65,skin[0]);
+ const cap=held&&manual?(t>=held.end-.14?'松 手':'按 住'):state==='idle'?(manual?'到线点击':'判 定 线'):manual?(!cursor?'点这里':combo+' COMBO'):held?'夹 住':power>0?words[action]:'放 松';
+ const fontSize=Math.min((h-bezel)*.61,width*(cap.includes('COMBO')?.148:.196),26);
+ c.fillStyle=kind===1?'#4e1139':'#301e41';c.textAlign='center';c.textBaseline='middle';
+ c.font='1000 '+fontSize+'px "PingFang SC",system-ui,sans-serif';
+ c.fillText(cap,mid,top+(h-bezel)*.52+1,width*.88);
+ const railY=Y+depth*.904;
+ box(left+3,railY,width-6,Math.max(3,depth*.057),2,'#63517f');
  if(manual&&combo>0){
   const tier=combo>=20?'#ff759b':combo>=10?'#ffdc45':combo>=5?'#75f4d4':'#c0a4ff';
-  const k=combo>=20?1:combo>=10?(combo-10)/10:combo>=5?(combo-5)/5:combo/5;
-  box(W*.14,H*.962,W*.72,4,2,'#604574');box(W*.14,H*.962,W*.72*k,4,2,tier);
-  const life=(t-rewardAt)/.27;
-  if(life>=0&&life<1){
-   c.save();c.strokeStyle=tier;c.lineWidth=4*(1-life);c.globalAlpha=1-life;
-   c.beginPath();c.ellipse(mid,Y,W*(.12+life*.34),H*(.02+life*.12),0,0,Math.PI*2);c.stroke();c.restore()
-  }
+  const fill=combo>=20?1:combo>=10?(combo-10)/10:combo>=5?(combo-5)/5:combo/5;
+  box(left+3,railY,(width-6)*fill,Math.max(3,depth*.057),2,tier)
  }
- hitSparks(t,W,Y);
- const flash=state==='playing'?setPulse(t):0;
- c.shadowColor='#ffb032';c.shadowBlur=9+power*12+flash*14;box(W*.10,Y-3-2*flash,W*.8,6+4*flash,2,flash>.4?'#fff9be':'#ffdd61');c.shadowBlur=0;
- for(let dir of [-1,1]){
-  let x=mid+dir*W*.452,k=Math.min(W*.095,19);c.fillStyle='#ffde63';c.beginPath();c.moveTo(x-dir*k,Y);c.lineTo(x,Y-k*.78);c.lineTo(x,Y+k*.78);c.fill()
+ const shine=lessMotion.matches?0:Math.max(pulse,active?1:0);
+ c.shadowColor='#ffb032';c.shadowBlur=7+shine*12;
+ box(left,Y-2,width,5,2,'#ffd536');c.shadowBlur=0;
+ box(left+1,Y-1,width-2,2+shine,1,shine>.4?'#fff':'#fff9ac');
+ for(const dir of [-1,1]){
+  const x=mid+dir*W*.48,k=Math.min(W*.10,18);
+  c.fillStyle='#ffdf52';c.beginPath();c.moveTo(x-dir*k,Y);c.lineTo(x,Y-k);c.lineTo(x,Y+k);c.closePath();c.fill()
  }
- c.font='900 '+Math.min(W*.124,H*.044)+'px "PingFang SC",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe381';
- c.fillText(state==='idle'?(manual?'到线点击':'判 定 线'):manual?(held?(t>=held.end-.14?'松 手':'按 住'):!cursor?'到线点击':combo+' COMBO'):held?'夹 住':power>0?words[action]:'放 松',mid,Y+H*.078)
+ hitSparks(t,W,Y)
 }
 function put(id,v){if($(id).textContent!==v)$(id).textContent=v}
 function bodyCue(t,real,power){
