@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>屁屁弹琴 · Booty Beat</title>
 <meta name="description" content="跟像素柯基一起打拍子！四首关卡音乐，点按、连击、长按，还有隐藏的霓虹夜场。">
-<meta name="game-build" content="5bc9d41a7eb9cb">
+<meta name="game-build" content="3f079cc13c6308">
 <meta name="theme-color" content="#1b1142">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABT0lEQVR4nK2WTWoCQRCFa4a5QE6gO1cKMzsl4CoEol7BdU4UvEEOoAlIVoGgOwfcudMTeASlZHqorq7+Sfe8jWO11Fevq3psAEFl/+UGHSuLBdXnnywZRGHT7Rv8vn57YaWjOPxd4asEIQjjMSofBD+9IJdKApjvZ9raZvylfc99lUgOuEMbhOawgmK1ESCooMmRejBthgTd8G0KAnV5hmoCy1yQw/sCYPQEcLy2sWq1bp8/R0MYTPpacrpOYVbQ4WPprPa0qttnF8wAKUgLeO6Z2f8uBmjAIDZYLvZFgigdr5obmx7b3gjzF7ZF7uAh0iuXG5pPOdPPETbe5SZBuRFRLhLdcMlvBg4hOu3OEKPCWjVuoxSPVGaMNx8IdmD/o6oZBBxv8cAasEQI8B6pIH+NpELEYUiFVQIk6M7gO4ggSLq4BN9kQu4FnSvmP+sOrCCoqn+mdPEAAAAASUVORK5CYII=">
@@ -278,11 +278,12 @@ body.atHome{background-color:#170f39;background-image:radial-gradient(ellipse at
 .coverActions{top:62%;gap:1.5cqw}
 .actionRow{display:flex;gap:1.2cqw;align-items:stretch;width:86%}
 .actionRow button{border:.33cqw solid #201236;min-height:0;height:5.65cqw;font-size:2.2cqw;padding:0;font-weight:900;border-radius:1.05cqw;gap:.8cqw;line-height:1;letter-spacing:.08cqw}
-.actionRow svg{width:2.1cqw;height:2.1cqw}
-#quick{flex:1;background:#ffde4b;box-shadow:inset 0 .32cqw #fff5a4,inset 0 -.48cqw #f49a2b,0 .36cqw #241135}
-#choose{width:34%;background:#fff6e7;font-size:1.86cqw;box-shadow:inset 0 -.42cqw #e7bfcd,0 .36cqw #241135}
-#choose svg{width:1.6cqw;height:1.6cqw}
-#exShortcut{font-size:1.24cqw;letter-spacing:.04cqw;font-weight:800;padding:.45cqw 1.25cqw;min-height:0;border:1.5px solid #c7bcff6e;background:#1d0e44ee;color:#ffe7fa;box-shadow:0 .18cqw #1e1037;border-radius:30px;gap:.7cqw}
+.actionRow button{flex:1;flex-direction:column;gap:.44cqw;height:6.8cqw;padding-bottom:.2cqw}
+.actionRow small{font-size:1.16cqw;line-height:1.12;letter-spacing:.04cqw;font-weight:750;opacity:.85}
+#quick{background:#ffde4b;box-shadow:inset 0 .32cqw #fff5a4,inset 0 -.48cqw #f49a2b,0 .36cqw #241135}
+#challenge{background:#75f3e2;box-shadow:inset 0 .32cqw #cbfff1,inset 0 -.48cqw #2eb4bf,0 .36cqw #241135}
+#choose svg{width:1.08em;height:1.08em;color:#7affe7}
+.shortcuts button{font-size:1.24cqw;letter-spacing:.04cqw;font-weight:800;padding:.45cqw 1.25cqw;min-height:0;border:1.5px solid #c7bcff6e;background:#1d0e44ee;color:#ffe7fa;box-shadow:0 .18cqw #1e1037;border-radius:30px;gap:.7cqw}
 #exShortcut span{font-size:1.6cqw;line-height:1;color:#7affe7}
 #landing button:hover{filter:brightness(1.1);translate:0 -1px}
 .coverfx{position:absolute;inset:0;pointer-events:none;color:#fff3ac}
@@ -313,18 +314,17 @@ body.atHome{background-color:#170f39;background-image:radial-gradient(ellipse at
  .strap{margin-top:4cqw;font-size:3.8cqw;letter-spacing:.3cqw}
  .coverActions{width:100%;left:0;top:auto;bottom:3.7%;gap:3.6cqw}
  .actionRow{width:88%;gap:2.6cqw}
- .actionRow button{height:13.6cqw;font-size:5.6cqw;border:3px solid;border-radius:2.5cqw;gap:2cqw}
- .actionRow button svg{width:5cqw;height:5cqw}
+ .actionRow button{height:17.8cqw;font-size:5.3cqw;border:3px solid;border-radius:2.5cqw;gap:1.1cqw;padding-bottom:.6cqw}
+ .actionRow small{font-size:3.22cqw}
  #quick{box-shadow:inset 0 3px #fff298,inset 0 -4px #f3a334,0 3px #1a0e38}
- #choose{font-size:4.7cqw;box-shadow:inset 0 -4px #e7bfcd,0 3px #241135}
- #choose svg{width:4cqw;height:4cqw}
- #exShortcut{font-size:3.4cqw;gap:2cqw;padding:1.6cqw 4cqw}
+ #challenge{box-shadow:inset 0 3px #d9fff8,inset 0 -4px #2cb9bc,0 3px #1a0e38}
+ .shortcuts button{font-size:3.4cqw;gap:2cqw;padding:1.6cqw 4cqw}
  #exShortcut span{font-size:4.5cqw}
  .coverfx span{font-size:5cqw}
  .coverfx span:nth-child(2){left:10%;top:54%}
  #shareMsg{top:12%}
 }
-@media(min-aspect-ratio:1/1) and (max-height:525px){.menuTools .icon{width:5.2cqw;height:5.2cqw}.actionRow button{height:6.7cqw}#exShortcut{font-size:1.75cqw}}
+@media(min-aspect-ratio:1/1) and (max-height:525px){.menuTools .icon{width:5.2cqw;height:5.2cqw}.actionRow button{height:8cqw;font-size:2.65cqw}.actionRow small{font-size:1.7cqw}.shortcuts button{font-size:1.75cqw}}
 @media(prefers-reduced-motion:reduce){.coverfx span,#disc,#streak,#grade.pop{animation:none!important}}
 #home:disabled{opacity:1;cursor:default;filter:none;transform:none}
 #home:disabled:active{transform:none!important}
@@ -334,7 +334,7 @@ button:focus:not(:focus-visible){outline:none}
  #landing{width:min(93vw,57svh,600px)}
  .coverIntro{top:4.6%}
  .menuTools .icon{min-height:29px;min-width:29px}
- #exShortcut{min-height:34px}
+ .shortcuts button{min-height:34px}
  .menuTools{right:2.5%;top:1.7%}
 }
 @media(orientation:landscape) and (max-height:550px){
@@ -449,7 +449,6 @@ button:focus:not(:focus-visible){outline:none}
 }
 @media(prefers-reduced-motion:reduce){.shower{display:none}}
 .shortcuts{display:flex;gap:1cqw;align-items:center;justify-content:center;width:100%}
-#challenge{color:#9effef;background:none;border:0;box-shadow:none;min-height:0;font-size:1.35cqw;padding:.6cqw;white-space:nowrap}
 .following .stage{cursor:default}
 .following #cue{font-size:clamp(19px,10cqw,33px);white-space:nowrap;padding:.18em .5em;line-height:1.22}
 .following #cue.phrase{font-size:clamp(14px,7cqw,23px)}
@@ -463,7 +462,6 @@ button:focus:not(:focus-visible){outline:none}
 .following #buzz{font-size:13px;padding:3px;font-weight:900}
 #buzz[aria-pressed=true]{background:#9dfbe3}
 @media(max-aspect-ratio:1/1){
- #challenge{font-size:3.7cqw;padding:2cqw}
  .shortcuts{gap:3cqw}
 }
 @media(max-width:730px){
@@ -473,7 +471,6 @@ button:focus:not(:focus-visible){outline:none}
 @media(orientation:landscape) and (max-height:550px){
  .following #cue,.following #cue.phrase{top:27%;font-size:14px;padding:2px 7px}
  .following #endFollow{font-size:12px;padding:3px;min-height:30px}
- #challenge{font-size:1.8cqw}
 }
 #followNext{width:100%;margin-top:14px}
 .following .hud{top:2.4%}
@@ -511,14 +508,14 @@ button:focus:not(:focus-visible){outline:none}
  <div class="coverIntro">
    <div class="kicker"><span></span>BOOTY BEAT<span></span></div>
    <h1 class="gameName">屁屁<span>弹琴</span></h1>
-   <div class="strap">不用点屏幕，跟着柯基一夹一松</div>
+   <div class="strap">跟着柯基一夹一松，也能动手打拍</div>
  </div>
  <div class="coverActions">
   <div class="actionRow">
-   <button id="quick"><svg><use href="#play"/></svg><span id="quickTitle">免手跟练</span></button>
-   <button id="choose"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></svg>选关</button>
+   <button id="quick"><span>免手跟练</span><small id="quickTitle"></small></button>
+   <button id="challenge"><span>手动挑战</span><small id="challengeTitle"></small></button>
   </div>
-  <div class="shortcuts"><button id="challenge">手动挑战 ›</button><button id="exShortcut"><span>✦</span> 隐藏关 · NO BATIDÃO <span>›</span></button></div>
+  <div class="shortcuts"><button id="choose"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></svg>选关</button><button id="exShortcut"><span>✦</span> 隐藏关 · NO BATIDÃO <span>›</span></button></div>
  </div>
 </section>
 <main id="game" hidden>
@@ -1951,8 +1948,8 @@ try{
 }catch{}
 function coverProgress(){
  const i=nextStage();
- put('quickTitle',followIndex?'跟练第 '+(followIndex+1)+' 关':'免手跟练');
- put('challenge',i?'挑战第 '+(i+1)+' 关 ›':'手动挑战 ›')
+ put('quickTitle','看动作 · 第 '+(followIndex+1)+' 关');
+ put('challengeTitle','点节拍 · 第 '+(i+1)+' 关')
 }
 function home(){
  if(state!=='idle'||loading)return;
