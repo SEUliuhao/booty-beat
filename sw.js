@@ -1,7 +1,7 @@
 // One page only. Each release gets a new cache scoped to this game's folder.
 const root=self.registration.scope;
 const prefix='booty-beat:'+new URL(root).pathname+':page:';
-const build='4985ca7ab95b4b',name=prefix+build;
+const build='ebb0fe48728165',name=prefix+build;
 const matches=async res=>res.ok&&res.url===root&&(await res.clone().text()).includes('name="game-build" content="'+build+'"');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  let page=await fetch(root,{cache:'force-cache'});
